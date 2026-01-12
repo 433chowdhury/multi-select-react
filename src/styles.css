@@ -1,0 +1,231 @@
+/* Multi-Select Component Styles */
+
+.multi-select-container {
+  position: relative;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.multi-select-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.multi-select-control:hover:not(.disabled) {
+  border-color: #999;
+}
+
+.multi-select-control:focus-within {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  outline: none;
+}
+
+.multi-select-control.disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.multi-select-input-container {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.multi-select-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background-color: #f0f0f0;
+  border-radius: 3px;
+  font-size: 14px;
+  color: #333;
+}
+
+.multi-select-value-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+  border-radius: 2px;
+}
+
+.multi-select-value-remove:hover {
+  color: #333;
+  background-color: #e8e8e8;
+}
+
+.multi-select-search-input {
+  flex: 1;
+  min-width: 100px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 4px 0;
+  background: transparent;
+}
+
+.multi-select-search-input::placeholder {
+  color: #bfbfbf;
+}
+
+.multi-select-indicators {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.multi-select-clear-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.multi-select-clear-button:hover {
+  color: #333;
+}
+
+.multi-select-caret {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #999;
+  transition: transform 0.2s;
+  pointer-events: none;
+}
+
+.multi-select-caret.open {
+  transform: rotate(180deg);
+}
+
+.multi-select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  margin-top: 4px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.multi-select-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+}
+
+.multi-select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  font-size: 14px;
+  color: #333;
+}
+
+.multi-select-option:hover {
+  background-color: #f5f5f5;
+}
+
+.multi-select-option.highlighted {
+  background-color: #e6f7ff;
+}
+
+.multi-select-option.selected {
+  background-color: #f6f6f6;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.multi-select-option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #bfbfbf;
+}
+
+.multi-select-option-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.multi-select-option.selected .multi-select-option-checkbox {
+  background-color: #1890ff;
+  border-color: #1890ff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.multi-select-option.highlighted:not(.disabled) .multi-select-option-checkbox {
+  border-color: #1890ff;
+}
+
+.multi-select-no-options {
+  padding: 12px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Accessibility */
+.multi-select-control:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-select-control,
+  .multi-select-option,
+  .multi-select-value-remove,
+  .multi-select-clear-button,
+  .multi-select-caret {
+    transition: none;
+  }
+}

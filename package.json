@@ -1,0 +1,47 @@
+{
+  "name": "@tchowdhury/multi-select-react",
+  "version": "1.1.0",
+  "description": "A flexible, accessible multi-select component built with React",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && esbuild src/index.ts --bundle --outfile=dist/index.esm.js --format=esm --external:react --external:react-dom && cp src/styles.css dist/styles.css",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "example": "tsc && esbuild examples/App.tsx --bundle --outfile=dist/example.js --format=esm",
+    "prepublish": "npm run build"
+  },
+  "keywords": [
+    "multi-select",
+    "select",
+    "component",
+    "react",
+    "typescript",
+    "accessible"
+  ],
+  "author": "Tawhidul Islam Chowdhury <433chowdhury@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0"
+  }
+}
